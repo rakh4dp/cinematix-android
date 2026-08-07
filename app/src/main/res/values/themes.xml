@@ -1,0 +1,23 @@
+<resources>
+    <style name="Theme.Cinematix" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_main</item>
+        <item name="colorSecondary">@color/yellow_accent</item>
+        <item name="android:statusBarColor">@color/navy_main</item>
+    </style>
+
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/navy_main</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_logo</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.Cinematix</item>
+    </style>
+
+    <style name="Theme.Cinematix.Dark" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_main</item>
+        <item name="colorSecondary">@color/yellow_accent</item>
+        <item name="android:statusBarColor">@color/navy_main</item>
+        <item name="android:windowBackground">@color/navy_main</item>
+        <item name="android:navigationBarColor">@color/navy_main</item>
+    </style>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_main">#121E31</color>
+    <color name="yellow_accent">#F9B233</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="gray_bg">#f0f0f0</color>
+
+    <color name="bg_card">#1A2D42</color>
+    <color name="bg_card_light">#1E3450</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_muted">#8A9BB0</color>
+    <color name="accent_red">#E63946</color>
+    <color name="rating_star">#F9B233</color>
+    <color name="nav_selected">#F9B233</color>
+    <color name="nav_unselected">#5A6B7B</color>
+    <color name="promo_green">#2EAD64</color>
+    <color name="food_orange">#FF7043</color>
+</resources>
