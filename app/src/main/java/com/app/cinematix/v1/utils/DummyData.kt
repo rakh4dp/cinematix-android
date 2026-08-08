@@ -6,59 +6,110 @@ import com.app.cinematix.v1.Cinema
 object DummyData {
     val nowPlayingMovies = listOf(
         Movie(
-            title = "Project Hail Mary",
-            rating = "8.2",
+            title = "Spider-Man: Brand New Day",
+            rating = "8.5",
             format = "IMAX",
-            genre = "Science Fiction • Adventure",
-            duration = "2h 37m",
-            synopsis = "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out.",
-            trailerUrl = "https://youtu.be/NKYea63tQmI",
-            posterUrl = "https://image.tmdb.org/t/p/w500/yihdXomYb5kTeSivtFndMy5iDmf.jpg",
+            genre = "Action • Adventure",
+            duration = "2h 20m",
+            synopsis = "A brand new chapter in the Spider-Man saga.",
+            trailerUrl = "https://youtu.be/123",
+            posterUrl = "https://image.tmdb.org/t/p/w500/iPOn6DinuVyLY17YM9mKuPofV08.jpg",
             ageRating = "13+"
         ),
         Movie(
-            title = "Hoppers",
-            rating = "7.6",
+            title = "Toy Story 5",
+            rating = "7.4",
             format = "IMAX",
             genre = "Animation • Family • Comedy",
             duration = "1h 45m",
-            synopsis = "Scientists have discovered how to 'hop' human consciousness into lifelike robotic animals.",
-            trailerUrl = "https://youtu.be/PypDSyIRRSs",
-            posterUrl = "https://image.tmdb.org/t/p/w500/xjtWQ2CL1mpmMNwuU5HeS4Iuwuu.jpg",
+            synopsis = "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs become exponentially harder when they have to go head to head with the all-new threat to playtime.",
+            trailerUrl = "https://youtu.be/123",
+            posterUrl = "https://image.tmdb.org/t/p/w500/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
             ageRating = "SU"
         ),
         Movie(
-            title = "The Super Mario Galaxy Movie",
-            rating = "6.9",
+            title = "The Death of Robin Hood",
+            rating = "6.5",
             format = "IMAX ",
-            genre = "Family • Comedy • Adventure • Fantasy • Animation",
-            duration = "1h 38m",
-            synopsis = "Mario and Luigi now face a fresh threat in Bowser Jr.",
-            trailerUrl = "https://youtu.be/En5QZmL5R1s",
-            posterUrl = "https://image.tmdb.org/t/p/w500/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
-            ageRating = "SU"
+            genre = "Action • Adventure • Drama",
+            duration = "2h 5m",
+            synopsis = "Grappling with his past after a life of crime and murder, Robin Hood finds himself gravely injured after a battle he thought would be his last. In the hands of a mysterious woman, he is offered a chance at salvation.",
+            trailerUrl = "https://youtu.be/123",
+            posterUrl = "https://image.tmdb.org/t/p/w500/92Tsfx7SFafOqWsotvrlJbHyehd.jpg",
+            ageRating = "17+"
         ),
         Movie(
-            title = "Ready or Not 2: Here I Come",
-            rating = "7.1",
+            title = "Supergirl",
+            rating = "7.8",
             format = "4DX",
-            genre = "Horror • Comedy",
-            duration = "1h 48m",
-            synopsis = "Moments after surviving an all-out attack from the Le Domas family, Grace discovers she’s reached the next level of the nightmarish game.",
-            trailerUrl = "https://youtu.be/jczr0KCloXk",
-            posterUrl = "https://image.tmdb.org/t/p/w500/jRf89HVEtBZiSnOXXWDhZOfuTwW.jpg",
-            ageRating = "21+"
+            genre = "Action • Sci-Fi",
+            duration = "2h 10m",
+            synopsis = "Supergirl takes on a new threat.",
+            trailerUrl = "https://youtu.be/123",
+            posterUrl = "https://image.tmdb.org/t/p/w500/1QCWdqzTfh2x9UylVpspIU6QTuM.jpg",
+            ageRating = "13+"
         ),
         Movie(
-            title = "Na Willa",
-            rating = "8.7",
+            title = "Moana",
+            rating = "6.0",
             format = "2D",
-            genre = "Family • Drama",
-            duration = "1h 58m",
-            synopsis = "Willa, a six-year-old girl, believes that her little world in an alley in Surabaya is the most perfect and magical place.",
-            trailerUrl = "https://youtu.be/IiZSxEETazw",
-            posterUrl = "https://image.tmdb.org/t/p/w500/riEj3yUEzvom6od0zuF5NONapC2.jpg",
+            genre = "Adventure • Family",
+            duration = "1h 50m",
+            synopsis = "Teenage Moana answers the Ocean's call and, for the first time, voyages beyond the reef of her island of Motunui with infamous demigod Maui on an unforgettable journey.",
+            trailerUrl = "https://youtu.be/123",
+            posterUrl = "https://image.tmdb.org/t/p/w500/zKVgiv5qHCvCLT4A2ymJi5QeXDH.jpg",
             ageRating = "SU"
+        )
+    )
+
+    val comingSoonMovies = listOf(
+        Movie(
+            title = "Avengers: Secret Wars",
+            rating = "-",
+            format = "2D",
+            genre = "Action • Sci-Fi",
+            duration = "2h 30m",
+            synopsis = "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU) and the finale of The Multiverse Saga.",
+            trailerUrl = "https://www.youtube.com/watch?v=jMFnPMBz1AU",
+            posterUrl = "https://image.tmdb.org/t/p/w500/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg",
+            ageRating = "13+",
+            isComingSoon = true, releaseMonth = "SEP", releaseDay = "15"
+        ),
+        Movie(
+            title = "Spider-Man: Beyond the Spider-Verse",
+            rating = "-",
+            format = "2D",
+            genre = "Animation • Action • Adventure",
+            duration = "2h 15m",
+            synopsis = "Hunted by Miguel O'Hara's Spider Society and betrayed by his friends, Miles finds himself in the darkest corners of the Spider-Verse in search of a way home.",
+            trailerUrl = "https://youtu.be/otL78_pk_A0",
+            posterUrl = "https://image.tmdb.org/t/p/w500/9KAe39xqyZnv9J4W3DRGdQqX82h.jpg",
+            ageRating = "SU",
+            isComingSoon = true, releaseMonth = "JUN", releaseDay = "17"
+        ),
+        Movie(
+            title = "Shrek 5",
+            rating = "-",
+            format = "IMAX",
+            genre = "Animation • Comedy • Family",
+            duration = "1h 40m",
+            synopsis = "Shrek and Donkey team up for another whirlwind, big-city adventure, this time in the magical city of Further Further Away.",
+            trailerUrl = "https://youtu.be/12345",
+            posterUrl = "https://image.tmdb.org/t/p/w500/zVGvsXptUWd1PgptipLNoIQYytW.jpg",
+            ageRating = "SU",
+            isComingSoon = true, releaseMonth = "JUN", releaseDay = "30"
+        ),
+        Movie(
+            title = "The Batman: Part II",
+            rating = "-",
+            format = "IMAX",
+            genre = "Crime • Drama • Action",
+            duration = "2h 40m",
+            synopsis = "Sequel to the 2022 film The Batman.",
+            trailerUrl = "https://youtu.be/123456",
+            posterUrl = "https://image.tmdb.org/t/p/w500/caeBJHLNld1h14uvcLvzyHf3Rlk.jpg",
+            ageRating = "17+",
+            isComingSoon = true, releaseMonth = "FEB", releaseDay = "17"
         )
     )
 
