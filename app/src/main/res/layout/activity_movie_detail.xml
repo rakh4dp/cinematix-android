@@ -1,241 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/navy_main">
 
-    <LinearLayout
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:background="@android:color/transparent">
 
-        <!-- ======= POSTER + BACK BUTTON ======= -->
-        <FrameLayout
+        <com.google.android.material.appbar.CollapsingToolbarLayout
             android:layout_width="match_parent"
-            android:layout_height="320dp">
+            android:layout_height="350dp"
+            app:contentScrim="@color/navy_main"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
 
-            <ImageView
-                android:id="@+id/ivDetailPoster"
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@color/bg_card"
-                android:contentDescription="Movie Poster"/>
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.7">
 
-            <!-- Gradient overlay bawah -->
-            <View
+                <ImageView
+                    android:id="@+id/ivDetailPoster"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@color/bg_card"
+                    android:contentDescription="Movie Poster"/>
+
+                <!-- Gradient overlay -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/gradient_poster_bottom"/>
+
+                <!-- Rating -->
+                <LinearLayout
+                    android:id="@+id/llDetailRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginBottom="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_seat_reserved"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:elevation="4dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="★"
+                        android:textColor="@color/yellow_accent"
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tvDetailRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="8.2"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <androidx.appcompat.widget.Toolbar
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
-                android:layout_gravity="bottom"
-                android:background="@drawable/gradient_poster_bottom"/>
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin">
 
-            <!-- Tombol Back -->
-            <ImageView
-                android:id="@+id/ivBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_margin="16dp"
-                android:src="@android:drawable/ic_media_previous"
-                android:background="#88000000"
-                android:padding="8dp"
-                app:tint="@color/white"
-                android:contentDescription="Back"/>
+                <ImageView
+                    android:id="@+id/ivBack"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="16dp"
+                    android:src="@android:drawable/ic_media_previous"
+                    android:background="@drawable/bg_seat_reserved"
+                    android:padding="8dp"
+                    app:tint="@color/white"
+                    android:contentDescription="Back"/>
+            </androidx.appcompat.widget.Toolbar>
 
-            <!-- Rating di atas poster pojok kanan atas -->
-            <LinearLayout
-                android:id="@+id/llDetailRating"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top|end"
-                android:layout_margin="16dp"
-                android:background="#CC000000"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="★"
-                    android:textColor="@color/rating_star"
-                    android:textSize="14sp"/>
-
-                <TextView
-                    android:id="@+id/tvDetailRating"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:text="8.2"
-                    android:textColor="@color/white"
-                    android:textSize="14sp"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-
-        </FrameLayout>
-
-        <!-- ======= INFO FILM ======= -->
-        <LinearLayout
+        <!-- Glassmorphism Tab Layout -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+            android:background="@color/navy_main"
+            app:tabIndicatorColor="@color/yellow_accent"
+            app:tabIndicatorHeight="3dp"
+            app:tabSelectedTextColor="@color/white"
+            app:tabTextColor="@color/text_muted"
+            app:tabTextAppearance="@style/CustomTabTextAppearance"
+            app:tabMode="fixed"
+            app:tabGravity="fill" />
 
-            <!-- Judul + Format -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+    </com.google.android.material.appbar.AppBarLayout>
 
-                <TextView
-                    android:id="@+id/tvDetailTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Movie Title"
-                    android:textColor="@color/white"
-                    android:textSize="22sp"
-                    android:textStyle="bold"/>
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
-                <TextView
-                    android:id="@+id/tvDetailFormat"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@color/bg_card"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
-                    android:text="IMAX"
-                    android:textColor="@color/yellow_accent"
-                    android:textSize="12sp"
-                    android:textStyle="bold"/>
-
-                <TextView
-                    android:id="@+id/tvDetailAgeRating"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:background="@color/bg_card"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
-                    android:text="13+"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-
-            <!-- Genre + Durasi -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                xmlns:android="http://schemas.android.com/apk/res/android"
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:id="@+id/tvDetailGenre"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constrainedWidth="true"
-                    app:layout_constraintHorizontal_bias="0"
-                    app:layout_constraintHorizontal_chainStyle="packed"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/viewDot"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:text="Family • Comedy • Adventure • Fantasy • Animation"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp" />
-
-                <View
-                    android:id="@+id/viewDot"
-                    android:layout_width="4dp"
-                    android:layout_height="4dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:background="@color/text_muted"
-                    app:layout_constraintStart_toEndOf="@+id/tvDetailGenre"
-                    app:layout_constraintEnd_toStartOf="@+id/tvDetailDuration"
-                    app:layout_constraintTop_toTopOf="@+id/tvDetailGenre"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvDetailGenre" />
-
-                <TextView
-                    android:id="@+id/tvDetailDuration"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintStart_toEndOf="@+id/viewDot"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/tvDetailGenre"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvDetailGenre"
-                    android:text="1h 38m"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Divider -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="16dp"
-                android:background="@color/bg_card"/>
-
-            <!-- Synopsis -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="SYNOPSIS"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:id="@+id/tvDetailSynopsis"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Synopsis here..."
-                android:textColor="@color/text_muted"
-                android:textSize="13sp"
-                android:lineSpacingMultiplier="1.5"/>
-
-            <!-- Divider -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="16dp"
-                android:background="@color/bg_card"/>
-
-            <!-- Tombol Watch Trailer -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnWatchTrailer"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="▶  WATCH TRAILER"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                app:cornerRadius="12dp"
-                app:backgroundTint="@color/bg_card"
-                app:strokeColor="@color/yellow_accent"
-                app:strokeWidth="1dp"
-                android:textColor="@color/yellow_accent"/>
-
-            <!-- Tombol Buy Ticket -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnDetailBuyTicket"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="12dp"
-                android:text="BUY TICKET"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                app:cornerRadius="12dp"
-                app:backgroundTint="@color/accent_red"/>
-
-        </LinearLayout>
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
