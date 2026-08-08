@@ -9,6 +9,7 @@ data class Movie(
     val synopsis: String,
     val trailerUrl: String,
     val posterUrl: String,
+    val ageRating: String = "13+",
     val isComingSoon: Boolean = false,
     val releaseMonth: String = "",
     val releaseDay: String = ""
