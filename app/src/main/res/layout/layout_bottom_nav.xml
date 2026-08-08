@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ======= BOTTOM NAVIGATION (Sleek Premium Design) ======= -->
+<com.google.android.material.bottomnavigation.BottomNavigationView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:layout_gravity="bottom"
+    android:background="@drawable/bg_bottom_nav_premium"
+    app:elevation="24dp"
+    app:itemIconTint="@color/nav_selector"
+    app:itemTextColor="@color/nav_selector"
+    app:itemIconSize="24dp"
+    app:itemBackground="@android:color/transparent"
+    app:itemRippleColor="@null"
+    app:itemActiveIndicatorStyle="@style/Theme.BottomNavigationView.NoIndicator"
+    app:menu="@menu/menu_bottom_nav"
+    app:labelVisibilityMode="selected" />
