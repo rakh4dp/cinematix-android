@@ -21,12 +21,13 @@ class MovieDetailActivity : AppCompatActivity() {
         // Ambil data dari intent
         val title = intent.getStringExtra("title") ?: ""
         val rating = intent.getStringExtra("rating") ?: ""
-        val format = intent.getStringExtra("format") ?: ""
-        val genre = intent.getStringExtra("genre") ?: ""
-        val duration = intent.getStringExtra("duration") ?: ""
-        val synopsis = intent.getStringExtra("synopsis") ?: ""
+        val format = intent.getStringExtra("format") ?: "IMAX"
+        val genre = intent.getStringExtra("genre") ?: "Genre"
+        val duration = intent.getStringExtra("duration") ?: "2h"
+        val synopsis = intent.getStringExtra("synopsis") ?: "Synopsis"
         val trailerUrl = intent.getStringExtra("trailerUrl") ?: ""
-        val posterUrl = intent.getStringExtra("posterUrl") ?: ""  // ← ganti posterColor
+        val posterUrl = intent.getStringExtra("posterUrl") ?: ""
+        val ageRating = intent.getStringExtra("ageRating") ?: "13+"
 
         // Isi view
         binding.tvDetailTitle.text = title
@@ -36,9 +37,9 @@ class MovieDetailActivity : AppCompatActivity() {
             binding.llDetailRating.visibility = View.VISIBLE
             binding.tvDetailRating.text = rating
         }
-        binding.tvDetailRating.text = rating
 
         binding.tvDetailFormat.text = format
+        binding.tvDetailAgeRating.text = ageRating
         binding.tvDetailGenre.text = genre
         binding.tvDetailDuration.text = duration
         binding.tvDetailSynopsis.text = synopsis
@@ -64,11 +65,9 @@ class MovieDetailActivity : AppCompatActivity() {
 
         // Tombol Buy Ticket
         binding.btnDetailBuyTicket.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Fitur pembelian tiket segera hadir!",
-                Toast.LENGTH_SHORT
-            ).show()
+            val intent = Intent(this, SelectScheduleActivity::class.java)
+            intent.putExtra("title", title)
+            startActivity(intent)
         }
     }
 }

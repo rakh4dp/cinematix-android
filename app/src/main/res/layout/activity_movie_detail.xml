@@ -111,6 +111,19 @@
                     android:textColor="@color/yellow_accent"
                     android:textSize="12sp"
                     android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvDetailAgeRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@color/bg_card"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="13+"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
             </LinearLayout>
 
             <!-- Genre + Durasi -->

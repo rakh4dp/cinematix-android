@@ -34,6 +34,26 @@
         <activity
             android:name=".CinemasActivity"
             android:exported="false"/>
+            
+        <activity
+            android:name=".MoviesActivity"
+            android:exported="false"/>
+            
+        <activity
+            android:name=".TicketsActivity"
+            android:exported="false"/>
+            
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"/>
+            
+        <activity
+            android:name=".SelectScheduleActivity"
+            android:exported="false"/>
+            
+        <activity
+            android:name=".SeatSelectionActivity"
+            android:exported="false"/>
 
     </application>
 
