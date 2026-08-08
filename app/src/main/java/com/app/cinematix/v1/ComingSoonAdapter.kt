@@ -16,6 +16,8 @@ class ComingSoonAdapter(private val movies: List<Movie>) :
 
     inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val ivPoster: ImageView = view.findViewById(R.id.ivPoster)
+        val tvFormat: TextView = view.findViewById(R.id.tvFormat)
+        val tvAgeRating: TextView = view.findViewById(R.id.tvAgeRating)
         val tvMonth: TextView = view.findViewById(R.id.tvMonth)
         val tvDay: TextView = view.findViewById(R.id.tvDay)
         val btnRemindMe: MaterialButton = view.findViewById(R.id.btnRemindMe)
@@ -30,6 +32,8 @@ class ComingSoonAdapter(private val movies: List<Movie>) :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val movie = movies[position]
 
+        holder.tvFormat.text = movie.format
+        holder.tvAgeRating.text = movie.ageRating
         holder.tvMonth.text = movie.releaseMonth
         holder.tvDay.text = movie.releaseDay
 
@@ -64,6 +68,7 @@ class ComingSoonAdapter(private val movies: List<Movie>) :
         intent.putExtra("synopsis", movie.synopsis)
         intent.putExtra("trailerUrl", movie.trailerUrl)
         intent.putExtra("posterUrl", movie.posterUrl)
+        intent.putExtra("ageRating", movie.ageRating)
         holder.itemView.context.startActivity(intent)
     }
 

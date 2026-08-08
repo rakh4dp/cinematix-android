@@ -18,6 +18,7 @@ class NowPlayingAdapter(private val movies: List<Movie>) :
         val tvTitle: TextView = view.findViewById(R.id.tvTitle)
         val tvRating: TextView = view.findViewById(R.id.tvRating)
         val tvFormat: TextView = view.findViewById(R.id.tvFormat)
+        val tvAgeRating: TextView = view.findViewById(R.id.tvAgeRating)
         val btnBuyTicket: MaterialButton = view.findViewById(R.id.btnBuyTicket)
     }
 
@@ -33,6 +34,7 @@ class NowPlayingAdapter(private val movies: List<Movie>) :
         holder.tvTitle.text = movie.title
         holder.tvRating.text = movie.rating
         holder.tvFormat.text = movie.format
+        holder.tvAgeRating.text = movie.ageRating
 
         // Load poster pakai Glide
         Glide.with(holder.itemView.context)
@@ -62,7 +64,8 @@ class NowPlayingAdapter(private val movies: List<Movie>) :
         intent.putExtra("duration", movie.duration)
         intent.putExtra("synopsis", movie.synopsis)
         intent.putExtra("trailerUrl", movie.trailerUrl)
-        intent.putExtra("posterUrl", movie.posterUrl)  // ← ganti jadi posterUrl
+        intent.putExtra("posterUrl", movie.posterUrl)
+        intent.putExtra("ageRating", movie.ageRating)
         holder.itemView.context.startActivity(intent)
     }
 
