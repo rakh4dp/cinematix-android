@@ -16,6 +16,7 @@ class AllMoviesAdapter(private val movies: List<Movie>) :
         val ivPoster: ImageView = view.findViewById(R.id.ivPosterGrid)
         val tvTitle: TextView = view.findViewById(R.id.tvTitleGrid)
         val tvRating: TextView = view.findViewById(R.id.tvRatingGrid)
+        val layoutRatingBadge: View = view.findViewById(R.id.layoutRatingGrid)
         val tvAgeRating: TextView = view.findViewById(R.id.tvAgeRatingGrid)
         val tvDuration: TextView = view.findViewById(R.id.tvDurationGrid)
         val tvGenre: TextView = view.findViewById(R.id.tvGenreGrid)
@@ -35,6 +36,12 @@ class AllMoviesAdapter(private val movies: List<Movie>) :
         holder.tvAgeRating.text = movie.ageRating
         holder.tvDuration.text = movie.duration
         holder.tvGenre.text = movie.genre
+
+        if (movie.rating == "-") {
+            holder.layoutRatingBadge.visibility = View.GONE
+        } else {
+            holder.layoutRatingBadge.visibility = View.VISIBLE
+        }
 
         Glide.with(holder.itemView.context)
             .load(movie.posterUrl)
