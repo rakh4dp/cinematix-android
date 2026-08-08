@@ -1,5 +1,6 @@
 package com.app.cinematix.v1
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,10 +16,45 @@ class CinemasActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupCinemas()
+        setupBottomNav()
+    }
 
-        // Tombol back
-        binding.ivCinemaBack.setOnClickListener {
-            finish()
+    override fun onResume() {
+        super.onResume()
+        binding.bottomNav.selectedItemId = R.id.nav_cinemas
+    }
+
+    private fun setupBottomNav() {
+        binding.bottomNav.selectedItemId = R.id.nav_cinemas
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                    startActivity(intent)
+                    true
+                }
+                R.id.nav_movies -> {
+                    val intent = Intent(this, MoviesActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                    startActivity(intent)
+                    true
+                }
+                R.id.nav_cinemas -> true
+                R.id.nav_tickets -> {
+                    val intent = Intent(this, TicketsActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                    startActivity(intent)
+                    true
+                }
+                R.id.nav_profile -> {
+                    val intent = Intent(this, ProfileActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                    startActivity(intent)
+                    true
+                }
+                else -> true
+            }
         }
     }
 
