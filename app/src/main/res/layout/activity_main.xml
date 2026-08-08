@@ -147,6 +147,7 @@
 
                 <!-- Promo -->
                 <LinearLayout
+                    android:id="@+id/layoutMenuPromo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -177,6 +178,7 @@
 
                 <!-- Food -->
                 <LinearLayout
+                    android:id="@+id/layoutMenuFood"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -207,6 +209,7 @@
 
                 <!-- Genre -->
                 <LinearLayout
+                    android:id="@+id/layoutMenuGenre"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -237,6 +240,7 @@
 
                 <!-- News -->
                 <LinearLayout
+                    android:id="@+id/layoutMenuNews"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -286,6 +290,7 @@
                     android:textStyle="bold"/>
 
                 <TextView
+                    android:id="@+id/tvSeeAllNowPlaying"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="See All ›"
@@ -322,6 +327,7 @@
                     android:textStyle="bold"/>
 
                 <TextView
+                    android:id="@+id/tvSeeAllComingSoon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="See All ›"

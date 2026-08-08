@@ -27,6 +27,36 @@
 
         </androidx.cardview.widget.CardView>
 
+        <!-- Format badge kanan atas -->
+        <TextView
+            android:id="@+id/tvFormat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="6dp"
+            android:background="#CC1A2D42"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="3dp"
+            android:text="2D"
+            android:textColor="@color/yellow_accent"
+            android:textSize="9sp"
+            android:textStyle="bold"/>
+
+        <!-- Age Rating badge kanan bawah -->
+        <TextView
+            android:id="@+id/tvAgeRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="6dp"
+            android:background="#CC000000"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="3dp"
+            android:text="13+"
+            android:textColor="@color/white"
+            android:textSize="9sp"
+            android:textStyle="bold"/>
+
         <!-- Date badge kiri atas -->
         <LinearLayout
             android:id="@+id/dateBadge"
