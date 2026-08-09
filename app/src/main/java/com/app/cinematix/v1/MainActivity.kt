@@ -8,10 +8,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.cinematix.v1.databinding.ActivityMainBinding
 import com.app.cinematix.v1.utils.DummyData
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import android.location.Geocoder
+import java.util.Locale
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
+import androidx.core.app.ActivityCompat
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,11 +30,67 @@ class MainActivity : AppCompatActivity() {
         setupComingSoon()
         setupBottomNav()
         setupCategoryAndSeeAll()
+        
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        requestLocationPermission()
+    }
+
+    private fun requestLocationPermission() {
+        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 100)
+        } else {
+            fetchLocation()
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 100 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            fetchLocation()
+        }
+    }
+
+    private fun fetchLocation() {
+        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+        val priority = com.google.android.gms.location.Priority.PRIORITY_HIGH_ACCURACY
+        fusedLocationClient.getCurrentLocation(priority, null).addOnSuccessListener { location ->
+            if (location != null) {
+                try {
+                    val geocoder = Geocoder(this, Locale.getDefault())
+                    val addresses = geocoder.getFromLocation(location.latitude, location.longitude, 1)
+                    if (!addresses.isNullOrEmpty()) {
+                        // In Indonesia, locality can sometimes be Kecamatan, and subAdminArea is Kota/Kabupaten.
+                        var city = ""
+                        val locality = addresses[0].locality
+                        val subAdmin = addresses[0].subAdminArea
+                        
+                        // If subAdmin exists and contains Kota or Kabupaten, it's definitely the City.
+                        if (subAdmin != null && (subAdmin.contains("Kota", ignoreCase = true) || subAdmin.contains("Kabupaten", ignoreCase = true))) {
+                            city = subAdmin.replace("Kota ", "", ignoreCase = true).replace("Kabupaten ", "", ignoreCase = true)
+                        } else if (locality != null && !locality.contains("Kecamatan", ignoreCase = true)) {
+                            // If locality is safe (doesn't contain Kecamatan)
+                            city = locality
+                        } else if (addresses[0].adminArea != null) {
+                            // Fallback to Province
+                            city = addresses[0].adminArea
+                        }
+
+                        if (city.isNotEmpty()) {
+                            binding.tvCity.text = city
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        binding.navInclude.bottomNav.selectedItemId = R.id.nav_home
+        binding.navInclude.bottomNav.menu.findItem(R.id.nav_home).isChecked = true
     }
 
     private fun setupNowPlaying() {
@@ -56,7 +120,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNav() {
-        binding.navInclude.bottomNav.selectedItemId = R.id.nav_home
+        binding.navInclude.bottomNav.menu.findItem(R.id.nav_home).isChecked = true
 
         binding.navInclude.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -97,16 +161,30 @@ class MainActivity : AppCompatActivity() {
     private fun setupCategoryAndSeeAll() {
         // Category Icons
         binding.layoutMenuPromo.setOnClickListener {
-            Toast.makeText(this, "Promo coming soon!", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, PlaceholderActivity::class.java).apply { putExtra("title", "PROMO") }
+            startActivity(intent)
         }
         binding.layoutMenuFood.setOnClickListener {
-            Toast.makeText(this, "Food coming soon!", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, PlaceholderActivity::class.java).apply { putExtra("title", "FOOD & DRINK") }
+            startActivity(intent)
         }
         binding.layoutMenuGenre.setOnClickListener {
-            Toast.makeText(this, "Genre coming soon!", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, PlaceholderActivity::class.java).apply { putExtra("title", "GENRE") }
+            startActivity(intent)
         }
         binding.layoutMenuNews.setOnClickListener {
-            Toast.makeText(this, "News coming soon!", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, PlaceholderActivity::class.java).apply { putExtra("title", "NEWS") }
+            startActivity(intent)
+        }
+
+        binding.ivSearch.setOnClickListener {
+            val intent = Intent(this, PlaceholderActivity::class.java).apply { putExtra("title", "SEARCH") }
+            startActivity(intent)
+        }
+        
+        binding.ivNotif.setOnClickListener {
+            val intent = Intent(this, PlaceholderActivity::class.java).apply { putExtra("title", "NOTIFICATIONS") }
+            startActivity(intent)
         }
 
         binding.tvSeeAllNowPlaying.setOnClickListener {
