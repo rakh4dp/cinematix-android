@@ -114,13 +114,13 @@ object DummyData {
     )
 
     val cinemas = listOf(
-        Cinema("CGV Grand Indonesia", "Grand Indonesia Shopping Town, Jakarta Pusat", "https://maps.google.com/?q=CGV+Grand+Indonesia"),
-        Cinema("CGV Cinemas Blitz Megaplex", "Paris Van Java Mall, Bandung", "https://maps.google.com/?q=CGV+Paris+Van+Java"),
-        Cinema("XXI Plaza Senayan", "Plaza Senayan, Jl. Asia Afrika, Jakarta Pusat", "https://maps.google.com/?q=XXI+Plaza+Senayan"),
-        Cinema("XXI Summarecon Mal Serpong", "Summarecon Mal Serpong, Tangerang", "https://maps.google.com/?q=XXI+Summarecon+Serpong"),
-        Cinema("Cinepolis Lippo Mall Puri", "Lippo Mall Puri, Jakarta Barat", "https://maps.google.com/?q=Cinepolis+Lippo+Mall+Puri"),
-        Cinema("Cinepolis Mall of Indonesia", "Mall of Indonesia, Kelapa Gading, Jakarta Utara", "https://maps.google.com/?q=Cinepolis+Mall+of+Indonesia"),
-        Cinema("IMAX Gandaria City", "Gandaria City Mall, Jakarta Selatan", "https://maps.google.com/?q=IMAX+Gandaria+City"),
-        Cinema("Platinum Cineplex Bekasi", "Bekasi Square, Kota Bekasi", "https://maps.google.com/?q=Platinum+Cineplex+Bekasi")
+        Cinema("CGV Grand Indonesia", "Grand Indonesia Shopping Town, Jakarta Pusat", "https://maps.google.com/?q=CGV+Grand+Indonesia", lat = -6.1950, lng = 106.8200),
+        Cinema("CGV Cinemas Blitz Megaplex", "Paris Van Java Mall, Bandung", "https://maps.google.com/?q=CGV+Paris+Van+Java", lat = -6.8895, lng = 107.5958),
+        Cinema("XXI Plaza Senayan", "Plaza Senayan, Jl. Asia Afrika, Jakarta Pusat", "https://maps.google.com/?q=XXI+Plaza+Senayan", lat = -6.2250, lng = 106.7980),
+        Cinema("XXI Summarecon Mal Serpong", "Summarecon Mal Serpong, Tangerang", "https://maps.google.com/?q=XXI+Summarecon+Serpong", lat = -6.2403, lng = 106.6285),
+        Cinema("Cinepolis Lippo Mall Puri", "Lippo Mall Puri, Jakarta Barat", "https://maps.google.com/?q=Cinepolis+Lippo+Mall+Puri", lat = -6.1887, lng = 106.7383),
+        Cinema("Cinepolis Mall of Indonesia", "Mall of Indonesia, Kelapa Gading, Jakarta Utara", "https://maps.google.com/?q=Cinepolis+Mall+of+Indonesia", lat = -6.1500, lng = 106.8900),
+        Cinema("IMAX Gandaria City", "Gandaria City Mall, Jakarta Selatan", "https://maps.google.com/?q=IMAX+Gandaria+City", lat = -6.2435, lng = 106.7836),
+        Cinema("Platinum Cineplex Bekasi", "Bekasi Square, Kota Bekasi", "https://maps.google.com/?q=Platinum+Cineplex+Bekasi", lat = -6.2520, lng = 106.9930)
     )
 }
