@@ -34,13 +34,26 @@ class SeatSelectionActivity : AppCompatActivity() {
         binding.tvSeatTitle.text = title
         binding.tvSeatSubtitle.text = "$cinema • $time"
 
-        binding.ivSeatBack.setOnClickListener {
+        binding.ivBack.setOnClickListener {
             finish()
         }
 
+        val session = com.app.cinematix.v1.utils.SessionManager(this)
+
         binding.btnConfirmSeat.setOnClickListener {
             if (selectedSeatsCount > 0) {
-                Toast.makeText(this, "Berhasil mem-booking $selectedSeatsCount kursi. Lanjut Pembayaran!", Toast.LENGTH_SHORT).show()
+                if (session.isLoggedIn) {
+                    val intent = android.content.Intent(this, PaymentActivity::class.java)
+                    intent.putExtra("title", title)
+                    intent.putExtra("cinema", cinema)
+                    intent.putExtra("time", time)
+                    intent.putExtra("price", selectedSeatsCount * pricePerSeat)
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(this, "Please login first to continue", Toast.LENGTH_SHORT).show()
+                    val intent = android.content.Intent(this, AuthActivity::class.java)
+                    startActivity(intent)
+                }
             } else {
                 Toast.makeText(this, "Pilih kursi terlebih dahulu!", Toast.LENGTH_SHORT).show()
             }

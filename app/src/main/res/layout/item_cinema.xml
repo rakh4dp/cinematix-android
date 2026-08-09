@@ -19,7 +19,7 @@
             android:id="@+id/ivCinemaIcon"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:src="@android:drawable/ic_menu_mapmode"
+            android:src="@drawable/ic_location_modern"
             android:background="@color/bg_card_light"
             android:padding="10dp"
             app:tint="@color/yellow_accent"

@@ -17,10 +17,10 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/ivSeatBack"
+            android:id="@+id/ivBack"
             android:layout_width="28dp"
             android:layout_height="28dp"
-            android:src="@android:drawable/ic_media_previous"
+            android:src="@drawable/ic_back_modern"
             app:tint="@color/white"
             android:contentDescription="Back"
             app:layout_constraintStart_toStartOf="parent"
