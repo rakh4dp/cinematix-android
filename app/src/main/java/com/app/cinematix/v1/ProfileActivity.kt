@@ -2,6 +2,7 @@ package com.app.cinematix.v1
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.app.cinematix.v1.databinding.ActivityProfileBinding
 
@@ -18,11 +19,37 @@ class ProfileActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        binding.navInclude.bottomNav.selectedItemId = R.id.nav_profile
+        binding.navInclude.bottomNav.menu.findItem(R.id.nav_profile).isChecked = true
+        updateProfileUI()
+    }
+
+    private fun updateProfileUI() {
+        val session = com.app.cinematix.v1.utils.SessionManager(this)
+        
+        if (session.isLoggedIn) {
+            binding.layoutAuthenticated.visibility = View.VISIBLE
+            binding.layoutUnauthenticated.visibility = View.GONE
+            
+            binding.tvUserName.text = session.userName
+            binding.tvUserEmail.text = "${session.userName?.lowercase()?.replace(" ", "")}@email.com"
+            
+            binding.tvLogout.setOnClickListener {
+                session.logout()
+                updateProfileUI()
+            }
+        } else {
+            binding.layoutAuthenticated.visibility = View.GONE
+            binding.layoutUnauthenticated.visibility = View.VISIBLE
+            
+            binding.btnLoginRegister.setOnClickListener {
+                val intent = Intent(this, AuthActivity::class.java)
+                startActivity(intent)
+            }
+        }
     }
 
     private fun setupBottomNav() {
-        binding.navInclude.bottomNav.selectedItemId = R.id.nav_profile
+        binding.navInclude.bottomNav.menu.findItem(R.id.nav_profile).isChecked = true
         binding.navInclude.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
