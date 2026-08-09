@@ -35,27 +35,39 @@ class MoviesActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        binding.navInclude.bottomNav.selectedItemId = R.id.nav_movies
+        binding.navInclude.bottomNav.menu.findItem(R.id.nav_movies).isChecked = true
     }
 
     private fun setupMovies(type: String?) {
         binding.ivBack.visibility = View.VISIBLE
+        binding.tvMoviesTitle.text = "MOVIES"
         
-        val movies = when (type) {
-            "COMING_SOON" -> {
-                binding.tvMoviesTitle.text = "COMING SOON"
-                DummyData.comingSoonMovies
-            }
-            "NOW_PLAYING" -> {
-                binding.tvMoviesTitle.text = "NOW PLAYING"
-                DummyData.nowPlayingMovies
-            }
-            else -> {
-                binding.tvMoviesTitle.text = "ALL MOVIES"
-                DummyData.nowPlayingMovies + DummyData.comingSoonMovies
-            }
-        }
+        // Setup initial tab selection
+        val isComingSoon = type == "COMING_SOON"
+        val selectedTabIndex = if (isComingSoon) 1 else 0
+        val tab = binding.tabLayoutMovies.getTabAt(selectedTabIndex)
+        tab?.select()
 
+        // Load initial data
+        loadMoviesForTab(selectedTabIndex)
+
+        // Setup tab listener
+        binding.tabLayoutMovies.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: com.google.android.material.tabs.TabLayout.Tab?) {
+                loadMoviesForTab(tab?.position ?: 0)
+            }
+            override fun onTabUnselected(tab: com.google.android.material.tabs.TabLayout.Tab?) {}
+            override fun onTabReselected(tab: com.google.android.material.tabs.TabLayout.Tab?) {}
+        })
+    }
+
+    private fun loadMoviesForTab(position: Int) {
+        val movies = if (position == 1) {
+            DummyData.comingSoonMovies
+        } else {
+            DummyData.nowPlayingMovies
+        }
+        
         binding.rvAllMovies.apply {
             layoutManager = GridLayoutManager(this@MoviesActivity, 2)
             adapter = AllMoviesAdapter(movies)
@@ -63,7 +75,7 @@ class MoviesActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNav() {
-        binding.navInclude.bottomNav.selectedItemId = R.id.nav_movies
+        binding.navInclude.bottomNav.menu.findItem(R.id.nav_movies).isChecked = true
         binding.navInclude.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {

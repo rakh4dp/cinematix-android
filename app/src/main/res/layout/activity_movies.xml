@@ -22,7 +22,7 @@
                 android:id="@+id/ivBack"
                 android:layout_width="28dp"
                 android:layout_height="28dp"
-                android:src="@android:drawable/ic_media_previous"
+                android:src="@drawable/ic_back_modern"
                 app:tint="@color/white"
                 android:contentDescription="Back"
                 app:layout_constraintStart_toStartOf="parent"
@@ -49,6 +49,26 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@color/bg_card"/>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayoutMovies"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/navy_main"
+            app:tabIndicatorColor="@color/neon_blue"
+            app:tabSelectedTextColor="@color/neon_blue"
+            app:tabTextColor="@color/gray_text">
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Now Playing" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Coming Soon" />
+        </com.google.android.material.tabs.TabLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvAllMovies"
