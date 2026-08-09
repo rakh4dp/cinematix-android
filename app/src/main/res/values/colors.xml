@@ -16,4 +16,6 @@
     <color name="nav_unselected">#5A6B7B</color>
     <color name="promo_green">#2EAD64</color>
     <color name="food_orange">#FF7043</color>
+    <color name="neon_blue">#00E5FF</color>
+    <color name="gray_text">#9E9E9E</color>
 </resources>
